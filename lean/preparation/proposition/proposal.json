@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Problem 8.2 . Is \\log(Z_{d}/R_{d})=\\Theta(n/\\sqrt{d}) as d\\to\\infty ?",
+      "id": "subcube-21",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ᶠ d : ℕ in atTop,\n    let a := Real.log (gkwF 2 d {0,1,2} / gkwF 2 d {1,2})\n    c * (gkwN d / Real.sqrt d) ≤ a ∧ a ≤ C * (gkwN d / Real.sqrt d)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-33b0d0072ed4b84e3dfdd172f6b6ad4813afc713",
+  "reading": {
+    "en": {
+      "contribution": "The contribution of singletons to edge and square partitions.",
+      "credit": "Guo, Kuang and Wang pose this question in the concluding remarks.",
+      "motivation": "This asks whether allowing isolated vertices changes the count on the same logarithmic scale as in the matching problem.",
+      "statement": "Do there exist constants $0<c,C$ such that for all sufficiently large $d$, $cn/\\sqrt d\\le\\log(f_{\\{0,1,2\\}}(d)/f_{\\{1,2\\}}(d))\\le Cn/\\sqrt d$?",
+      "title": "The contribution of singletons to edge and square partitions"
+    },
+    "zh": {
+      "contribution": "单点对边与正方形划分计数的贡献。",
+      "credit": "Guo、Kuang 和 Wang 在结语中提出此问题。",
+      "motivation": "这个问题考察允许单点后，对数计数的增量是否与匹配问题同阶。",
+      "statement": "是否存在正数 $c,C$，使充分大的 $d$ 都满足 $cn/\\sqrt d\\le\\log(f_{\\{0,1,2\\}}(d)/f_{\\{1,2\\}}(d))\\le Cn/\\sqrt d$？",
+      "title": "单点对边与正方形划分计数的贡献"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-083419-7DCA-GKWSingletonLogRatio",
+  "review_scope": {
+    "boundary_cases": "The constants must both be positive.",
+    "correspondence": {
+      "conclusion": "Do there exist constants $0<c,C$ such that for all sufficiently large $d$, $cn/\\sqrt d\\le\\log(f_{\\{0,1,2\\}}(d)/f_{\\{1,2\\}}(d))\\le Cn/\\sqrt d$?",
+      "correspondence": "The logarithm of the ratio is bounded above and below on the same eventual tail.",
+      "definitions": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+      "hypotheses": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+      "reviewer": "site-review-eyKHVCLWZtd8gXlHzhDh1M4NjTaVIz1NwJCQ15QODxc",
+      "scope": "p. 18, Problem 8.2",
+      "source_statement": "Problem 8.2 . Is \\log(Z_{d}/R_{d})=\\Theta(n/\\sqrt{d}) as d\\to\\infty ?"
+    },
+    "dependencies": "Mathlib, finite sets and real arithmetic. All paper-specific definitions appear above the target.",
+    "domains": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+    "nonvacuity": "Parallel edge partitions occur in both families.",
+    "preparer": "site-publication-33b0d0072ed4b84e3dfdd172f6b6ad4813afc713",
+    "reviewer": "site-review-eyKHVCLWZtd8gXlHzhDh1M4NjTaVIz1NwJCQ15QODxc",
+    "source_sha256": "d7c3c5c8dae14e699f6ee60418faf192d332781eb96cd09d40135b4fcaa1b874",
+    "target_digest": "29b170adde6630d9206b4de23ac2e296eb69564f91d12f33d77485f062a2ffb3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Manting Guo",
+      "Peiru Kuang",
+      "Yan Wang"
+    ],
+    "locator": "p. 18, Problem 8.2",
+    "path": "README.md",
+    "prior_credit": "Guo, Kuang and Wang pose this question in the concluding remarks.",
+    "revision": "33b0d0072ed4b84e3dfdd172f6b6ad4813afc713",
+    "sha256": "d7c3c5c8dae14e699f6ee60418faf192d332781eb96cd09d40135b4fcaa1b874"
+  },
+  "source_digest": "d7c3c5c8dae14e699f6ee60418faf192d332781eb96cd09d40135b4fcaa1b874",
+  "sources": {
+    "README.md": {
+      "sha256": "d7c3c5c8dae14e699f6ee60418faf192d332781eb96cd09d40135b4fcaa1b874"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Topology\nopen scoped Classical\n\nabbrev GKWPoint (q d : ℕ) := Fin d → Fin q\n\ndef gkwCube {q d : ℕ} (B : Set (GKWPoint q d)) (r : ℕ) : Prop :=\n  ∃ (S : Finset (Fin d)) (a : GKWPoint q d),\n    S.card = r ∧ B = {x | ∀ i, i ∉ S → x i = a i}\n\ndef gkwPartitions (q d : ℕ) (D : Set ℕ) (A : Set (GKWPoint q d)) :=\n  {P : Set (Set (GKWPoint q d)) |\n    (∀ B ∈ P, ∃ r ∈ D, gkwCube B r) ∧\n    P.Pairwise Disjoint ∧ ⋃₀ P = A}\n\nnoncomputable def gkwF (q d : ℕ) (D : Set ℕ) : ℝ :=\n  (gkwPartitions q d D Set.univ).ncard\n\nnoncomputable def gkwN (d : ℕ) : ℝ := (2 : ℝ)^(d-1)\n\ndef wishpool_target_prop : Prop :=\n  ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ᶠ d : ℕ in atTop,\n    let a := Real.log (gkwF 2 d {0,1,2} / gkwF 2 d {1,2})\n    c * (gkwN d / Real.sqrt d) ≤ a ∧ a ≤ C * (gkwN d / Real.sqrt d)\n",
+    "state": "preparing",
+    "target_digest": "29b170adde6630d9206b4de23ac2e296eb69564f91d12f33d77485f062a2ffb3"
+  },
+  "target_id": "proposition"
+}

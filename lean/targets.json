@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "29b170adde6630d9206b4de23ac2e296eb69564f91d12f33d77485f062a2ffb3",
-      "source": {
-        "revision": "33b0d0072ed4b84e3dfdd172f6b6ad4813afc713",
-        "path": "README.md",
-        "sha256": "d7c3c5c8dae14e699f6ee60418faf192d332781eb96cd09d40135b4fcaa1b874",
-        "authors": [
-          "Manting Guo",
-          "Peiru Kuang",
-          "Yan Wang"
-        ],
-        "locator": "p. 18, Problem 8.2",
-        "prior_credit": "Guo, Kuang and Wang pose this question in the concluding remarks."
-      },
       "reading": {
         "en": {
           "statement": "Do there exist constants $0<c,C$ such that for all sufficiently large $d$, $cn/\\sqrt d\\le\\log(f_{\\{0,1,2\\}}(d)/f_{\\{1,2\\}}(d))\\le Cn/\\sqrt d$?",
@@ -37,7 +23,45 @@
           "title": "单点对边与正方形划分计数的贡献",
           "value": "这个问题考察允许单点后，对数计数的增量是否与匹配问题同阶。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The constants must both be positive.",
+        "correspondence": {
+          "conclusion": "Do there exist constants $0<c,C$ such that for all sufficiently large $d$, $cn/\\sqrt d\\le\\log(f_{\\{0,1,2\\}}(d)/f_{\\{1,2\\}}(d))\\le Cn/\\sqrt d$?",
+          "correspondence": "The logarithm of the ratio is bounded above and below on the same eventual tail.",
+          "definitions": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+          "hypotheses": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+          "reviewer": "site-review-eyKHVCLWZtd8gXlHzhDh1M4NjTaVIz1NwJCQ15QODxc",
+          "scope": "p. 18, Problem 8.2",
+          "source_statement": "Problem 8.2 . Is \\log(Z_{d}/R_{d})=\\Theta(n/\\sqrt{d}) as d\\to\\infty ?"
+        },
+        "dependencies": "Mathlib, finite sets and real arithmetic. All paper-specific definitions appear above the target.",
+        "domains": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions.",
+        "evidence": {
+          "audit_sha256": "ba148a66e769791cdc14a9138f5904a59c7f738b29ff07b0016ce81a7e5e2eb2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1cc116ed76083988a5575f9db533144f398f6f90616bae537513e6460830e25f"
+        },
+        "nonvacuity": "Parallel edge partitions occur in both families.",
+        "preparer": "site-publication-33b0d0072ed4b84e3dfdd172f6b6ad4813afc713",
+        "reviewer": "site-review-eyKHVCLWZtd8gXlHzhDh1M4NjTaVIz1NwJCQ15QODxc",
+        "source_sha256": "d7c3c5c8dae14e699f6ee60418faf192d332781eb96cd09d40135b4fcaa1b874",
+        "target_digest": "29b170adde6630d9206b4de23ac2e296eb69564f91d12f33d77485f062a2ffb3"
+      },
+      "source": {
+        "authors": [
+          "Manting Guo",
+          "Peiru Kuang",
+          "Yan Wang"
+        ],
+        "locator": "p. 18, Problem 8.2",
+        "path": "README.md",
+        "prior_credit": "Guo, Kuang and Wang pose this question in the concluding remarks.",
+        "revision": "33b0d0072ed4b84e3dfdd172f6b6ad4813afc713",
+        "sha256": "d7c3c5c8dae14e699f6ee60418faf192d332781eb96cd09d40135b4fcaa1b874"
+      },
+      "state": "ready",
+      "target_digest": "29b170adde6630d9206b4de23ac2e296eb69564f91d12f33d77485f062a2ffb3"
     }
   }
 }
