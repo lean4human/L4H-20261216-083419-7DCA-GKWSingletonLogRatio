@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-083419-7DCA-GKWSingletonLogRatio",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "29b170adde6630d9206b4de23ac2e296eb69564f91d12f33d77485f062a2ffb3",
+      "source": {
+        "revision": "33b0d0072ed4b84e3dfdd172f6b6ad4813afc713",
+        "path": "README.md",
+        "sha256": "d7c3c5c8dae14e699f6ee60418faf192d332781eb96cd09d40135b4fcaa1b874",
+        "authors": [
+          "Manting Guo",
+          "Peiru Kuang",
+          "Yan Wang"
+        ],
+        "locator": "p. 18, Problem 8.2",
+        "prior_credit": "Guo, Kuang and Wang pose this question in the concluding remarks."
+      },
+      "reading": {
+        "en": {
+          "statement": "Do there exist constants $0<c,C$ such that for all sufficiently large $d$, $cn/\\sqrt d\\le\\log(f_{\\{0,1,2\\}}(d)/f_{\\{1,2\\}}(d))\\le Cn/\\sqrt d$?",
+          "title": "The contribution of singletons to edge and square partitions",
+          "value": "This asks whether allowing isolated vertices changes the count on the same logarithmic scale as in the matching problem."
+        },
+        "zh": {
+          "statement": "是否存在正数 $c,C$，使充分大的 $d$ 都满足 $cn/\\sqrt d\\le\\log(f_{\\{0,1,2\\}}(d)/f_{\\{1,2\\}}(d))\\le Cn/\\sqrt d$？",
+          "title": "单点对边与正方形划分计数的贡献",
+          "value": "这个问题考察允许单点后，对数计数的增量是否与匹配问题同阶。"
+        }
+      }
+    }
+  }
 }
