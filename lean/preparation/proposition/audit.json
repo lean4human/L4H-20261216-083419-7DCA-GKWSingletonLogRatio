@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both constants must be positive.",
+      "clause": "subcube-21",
+      "conclusion": "The logarithm has the printed order from both sides.",
+      "definitions": "The quotient compares the counts with and without singletons.",
+      "dependencies": "Uses the square root and the natural logarithm.",
+      "hypotheses": "Only a large dimension is assumed in the target.",
+      "nonvacuity": "Both counts are positive for positive dimension.",
+      "quantifiers": "Two positive constants come before all large dimensions.",
+      "scope_and_credit": "The source field says that the authors pose the question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1cc116ed76083988a5575f9db533144f398f6f90616bae537513e6460830e25f",
+  "repository": "lean4human/L4H-20261216-083419-7DCA-GKWSingletonLogRatio",
+  "reviewer_operation": "site-review-eyKHVCLWZtd8gXlHzhDh1M4NjTaVIz1NwJCQ15QODxc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The problem asks for the exact order of the logarithm of the quotient of two counts. The target asks for two positive constants that bound this logarithm from below and above by the printed scale for all large dimensions.",
+  "source_digest": "d7c3c5c8dae14e699f6ee60418faf192d332781eb96cd09d40135b4fcaa1b874",
+  "target_id": "proposition"
+}
