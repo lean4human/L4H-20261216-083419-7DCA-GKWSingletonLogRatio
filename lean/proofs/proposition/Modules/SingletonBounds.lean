@@ -1238,7 +1238,10 @@ lemma log_step (hd : 0 < d) {a : ℝ} (ha : 0 ≤ a) (ha' : a < 1) :
   · intro s hs
     exact (der_ok d s (ha.trans_lt hs.1)).log (total_strict hd (ha.trans hs.1.le)).ne'
 
-theorem solved : wishpool_target_prop := by
+theorem solved :
+  ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ᶠ d : ℕ in atTop,
+    let a := Real.log (gkwF 2 d {0,1,2} / gkwF 2 d {1,2})
+    c * (gkwN d / Real.sqrt d) ≤ a ∧ a ≤ C * (gkwN d / Real.sqrt d) := by
   refine ⟨1/2000000000, 2, by norm_num, by norm_num, ?_⟩
   filter_upwards [eventually_ge_atTop 4] with d hd
   have hp : 0 < d := by omega
